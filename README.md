@@ -25,9 +25,8 @@ Android call ki awaz seedha record karne nahi deta, is liye recording
 - **Aap ki apni awaz** hamesha saaf aayegi.
 - **Dusray banday ki awaz** sab se saaf tab aayegi jab call **speaker** par ho.
   Kaan se laga kar baat karne par dusray ki awaz halki aa sakti hai.
-- Background shor kam karne ke liye app **noise suppressor, echo canceller
-  aur automatic gain control** on rakhti hai, taake pankhay/traffic ki awaz
-  kam ho aur dono awazein saaf sunai dein.
+- Halki awaz ko app khud uncha karti hai (gain/levelling) taake dusray
+  banday ki halki awaz bhi sunai de.
 
 ## APK banane ke steps (GitHub se)
 
@@ -53,10 +52,12 @@ Android call ki awaz seedha record karne nahi deta, is liye recording
 
 1. App kholo, **Guide** tab mein jao.
 2. **"Mic + Phone permissions do"** dabao aur sab Allow kar do.
-3. **"WhatsApp ke liye Accessibility on karo"** dabao. Settings khulegi,
-   wahan **Installed apps** (ya Downloaded apps) mein ja kar
-   **"WhatsApp Call Detect"** ko on kar do.
-   Ye sirf WhatsApp call ki screen pehchanta hai, messages nahi parhta.
+3. **"Call Recorder Helper Accessibility ON karo (lazmi)"** dabao.
+   Settings khulegi, wahan **Installed apps** (ya Downloaded apps) mein
+   ja kar **"Call Recorder Helper"** ko ON kar do.
+   **Ye sab se ahem step hai:** ye ON na ho to Android call ke doran
+   mic ki awaz nahi deta aur recording khali/khamosh banti hai.
+   Ye messages nahi parhta.
 4. **"Battery settings kholo"** se app ki battery **Unrestricted** kar do,
    taake Motorola call ke waqt app band na kar de.
 5. Bas. Ab ek test call karke dekho, recording Recordings tab mein
@@ -67,3 +68,21 @@ Android call ki awaz seedha record karne nahi deta, is liye recording
 Call record karna har jagah qanooni tor par ek jaisa nahi hota.
 Ye app apne personal use ke liye hai, dusray ki ijazat ke baghair
 recording share karne se pehle soch lena.
+
+## v1.1 fix (awaz na aane ka masla)
+Pehle VOICE_COMMUNICATION audio source use hota tha, call ke doran Android dusri app ko khamosh data deta hai, is liye recording banti thi lekin awaz nahi aati thi. Ab MIC source hai, pehle 1 second khamoshi check karke fallback (effects band / dusra source) hota hai, aur halki awaz par gain lagta hai. Guide tab mein "Test Recording (5 second)" button hai — bina call kiye mic test karne ke liye.
+
+## v1.2 fix (khali/khamosh files ka asal ilaaj)
+Android 10 ke baad call ke doran aam MIC source dusri app ko khamosh
+(zero) data deta hai — file banti thi, awaz nahi aati thi. Asal rasta
+ye hai: Accessibility service ON + foreground service + audio source
+VOICE_RECOGNITION. Ab app yehi karti hai. Saath ye bhi theek kiya:
+- Pehle 1 second khamoshi dekh kar source badalna band (call uthte hi
+  koi bolta nahi, app ghalat source par chali jati thi). Ab Android ka
+  apna "silenced" signal check hota hai.
+- Echo canceller / noise suppressor hataye (woh speaker wali dusray
+  banday ki awaz mita dete thay), gain 2.5 guna kar diya.
+- Sample rate hamesha 16 kHz (VOICE_RECOGNITION ka asal rate).
+- Agar phir bhi poori recording khamosh ho to file ke naam par
+  "(awaz nahi aayi)" lag jata hai aur notification wajah batati hai.
+- Atka hua recording flag (app kill honay par) khud saaf ho jata hai.
