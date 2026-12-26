@@ -2,27 +2,32 @@ name: Build APK
 
 on:
   workflow_dispatch:
+  push:
+    branches: [ main ]
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Zip kholo
-        run: unzip -o source.zip
+      - name: Code lo
+        uses: actions/checkout@v4
+
       - name: Java 17 lagao
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
+
       - name: Gradle lagao
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+
       - name: APK banao
-        run: cd call-recorder-app && gradle assembleDebug --stacktrace
+        run: gradle assembleDebug --stacktrace
+
       - name: APK upload karo
         uses: actions/upload-artifact@v4
         with:
           name: MeraCallRecorder-APK
-          path: call-recorder-app/app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/debug/app-debug.apk
